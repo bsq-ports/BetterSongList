@@ -1,5 +1,6 @@
 #include "config.hpp"
 #include "Utils/FileUtils.hpp"
+#include "Utils/ConfigWriteQueue.hpp"
 #include "beatsaber-hook/shared/utils.hpp"
 #include "reflectcpp/include/rfl/json.hpp"
 #include "logging.hpp"
@@ -9,7 +10,6 @@ Config config;
 #define Save(identifier) doc[#identifier] = config.identifier
 
 void Config::SaveConfig() {
-    INFO("Saving Configuration...");
     rfl::Generic::Object doc;
     Save(lastSong);
     Save(lastPack);
@@ -31,15 +31,19 @@ void Config::SaveConfig() {
     Save(preferredLeaderboard);
 
     try {
-        if (!BetterSongList::FileUtils::WriteFileAtomic(get_config_path(MOD_ID), rfl::json::write(doc))) {
-            ERROR("Failed to write configuration");
-            return;
-        }
+        static BetterSongList::FileUtils::ConfigWriteQueue writes([](auto const& path, auto const& contents) {
+            try {
+                if (!BetterSongList::FileUtils::WriteFileAtomic(path, contents))
+                    ERROR("Failed to write configuration");
+            } catch (std::exception const& error) {
+                ERROR("Failed to write configuration: {}", error.what());
+            }
+        });
+        writes.Enqueue(get_config_path(MOD_ID), rfl::json::write(doc));
     } catch (std::exception const& error) {
         ERROR("Failed to serialize configuration: {}", error.what());
         return;
     }
-    INFO("Saved Configuration!");
 }
 
 #define Load(identifier, type)                                                     \

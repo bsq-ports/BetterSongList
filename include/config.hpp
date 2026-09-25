@@ -11,7 +11,7 @@ void SaveConfig();
 struct Config {
     public:
         const auto& get_lastSong() { return lastSong; }
-        void set_lastSong(const auto& value) { lastSong = value; SaveConfig(); }
+        void set_lastSong(const auto& value) { if (lastSong == value) return; lastSong = value; SaveConfig(); }
         const auto& get_lastPack() { return lastPack; }
         void set_lastPack(const auto& value) { lastPack = value; SaveConfig(); }
         const auto& get_lastSort() { return lastSort; }
