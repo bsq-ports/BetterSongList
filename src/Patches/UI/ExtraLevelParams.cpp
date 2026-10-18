@@ -174,7 +174,7 @@ namespace BetterSongList::Hooks {
 
         lastInstance = self;
 
-        auto basicData = level->GetDifficultyBeatmapData(selectedDifficultyBeatmap.characteristic, selectedDifficultyBeatmap.difficulty);
+        auto basicData = level->GetDifficultyBeatmapData(selectedDifficultyBeatmap.gameplayType, selectedDifficultyBeatmap.characteristic, selectedDifficultyBeatmap.difficulty);
 
         if (get_fields()) {
             auto fieldsW = get_fields();
