@@ -1,10 +1,10 @@
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 #include "UI/Settings.hpp"
 #include "assets.hpp"
 #include "Patches/UI/ExtraLevelParams.hpp"
 #include "Patches/UI/ScrollEnhancement.hpp"
 
-#include "bsml/shared/BSML.hpp"
+#include "bsml/BSML.hpp"
 
 DEFINE_TYPE(BetterSongList, Settings);
 

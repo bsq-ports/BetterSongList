@@ -1,4 +1,4 @@
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 #include "Patches/HookSelectedCollection.hpp"
 #include "config.hpp"
 #include "logging.hpp"
@@ -8,7 +8,7 @@
 #include "System/Collections/Generic/IReadOnlyList_1.hpp"
 #include "System/Collections/Generic/IReadOnlyCollection_1.hpp"
 
-#include "songcore/shared/SongCore.hpp"
+#include "songcore/SongCore.hpp"
 #include "Patches/HookLevelCollectionTableSet.hpp"
 
 #include "UI/FilterUI.hpp"

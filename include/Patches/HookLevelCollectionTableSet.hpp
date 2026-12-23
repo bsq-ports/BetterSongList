@@ -1,6 +1,6 @@
 #pragma once
 
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 
 #include "ISorter.hpp"
 #include "IFilter.hpp"

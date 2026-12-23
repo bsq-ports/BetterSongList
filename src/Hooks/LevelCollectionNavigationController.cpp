@@ -9,7 +9,7 @@
 #include "GlobalNamespace/LevelFilteringNavigationController.hpp"
 #include "GlobalNamespace/LevelPackDetailViewController.hpp"
 
-#include "bsml/shared/Helpers/delegates.hpp"
+#include "bsml/Helpers/delegates.hpp"
 
 // from UI/BottomUI
 MAKE_AUTO_HOOK_MATCH(LevelCollectionNavigationController_DidActivate, &GlobalNamespace::LevelCollectionNavigationController::DidActivate, void, GlobalNamespace::LevelCollectionNavigationController* self, bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling) {

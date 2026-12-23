@@ -7,8 +7,8 @@
 #include <map>
 #include <shared_mutex>
 
-#include "songcore/shared/SongCore.hpp"
-#include "songcore/shared/SongLoader/CustomBeatmapLevel.hpp"
+#include "songcore/SongCore.hpp"
+#include "songcore/SongLoader/CustomBeatmapLevel.hpp"
 
 namespace BetterSongList {
     class FolderDateSorter : public ISorterWithLegend, public ISorterCustom {

@@ -6,8 +6,8 @@
 #include "GlobalNamespace/BeatmapLevelPack.hpp"
 #include "GlobalNamespace/BeatmapLevel.hpp"
 
-#include "beatsaber-hook/shared/threading.hpp"
-#include "bsml/shared/BSML/MainThreadScheduler.hpp"
+#include "beatsaber-hook/threading.hpp"
+#include "bsml/BSML/MainThreadScheduler.hpp"
 
 #include <mutex>
 #include <shared_mutex>

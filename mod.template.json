@@ -1,19 +1,19 @@
 {
   "_QPVersion": "1.1.0",
-  "name": "${mod_name}",
+  "name": "Better Song List",
   "id": "${mod_id}",
   "modloader": "Scotland2",
   "author": "Kinsi55",
   "porter": "RedBrumbler, Pink",
   "version": "${version}",
   "packageId": "com.beatgames.beatsaber",
-  "packageVersion": "1.45.3_30054",
+  "packageVersion": "1.47.0_38915",
   "coverImage": "cover.jpg",
   "description": "Improvement upon SongBrowser with similiar functionality",
   "dependencies": [],
   "modFiles": [],
   "lateModFiles": [
-    "${binary}"
+    "libbsl.so"
   ],
   "libraryFiles": [],
   "fileCopies": []

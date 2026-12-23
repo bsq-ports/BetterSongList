@@ -1,11 +1,11 @@
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 #include "UI/FilterUI.hpp"
 #include "UI/Settings.hpp"
 #include "config.hpp"
 #include "assets.hpp"
 #include "logging.hpp"
 
-#include "bsml/shared/BSML.hpp"
+#include "bsml/BSML.hpp"
 
 #include "Sorters/SortMethods.hpp"
 #include "Filters/FilterMethods.hpp"
@@ -19,16 +19,15 @@
 
 
 #include "GlobalNamespace/LevelCollectionTableView.hpp"
-#include "bsml/shared/BSML/SharedCoroutineStarter.hpp"
+#include "bsml/BSML/SharedCoroutineStarter.hpp"
 #include "UnityEngine/WaitForSeconds.hpp"
 #include "HMUI/SimpleTextDropdown.hpp"
 #include "Utils/Random.hpp"
 
-#include "cpp-semver/shared/cpp-semver.hpp"
 #include <algorithm>
 
-#include "bsml/shared/Helpers/utilities.hpp"
-#include "bsml/shared/Helpers/delegates.hpp"
+#include "bsml/Helpers/utilities.hpp"
+#include "bsml/Helpers/delegates.hpp"
 #include "HMUI/ViewController.hpp"
 
 DEFINE_TYPE(BetterSongList, FilterUI);

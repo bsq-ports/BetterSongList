@@ -2,8 +2,8 @@
 
 #include "Utils/SongDetails.hpp"
 #include "Utils/BeatmapUtils.hpp"
-#include "song-details/shared/SongArray.hpp"
-#include "song-details/shared/SongDetails.hpp"
+#include "song-details/SongArray.hpp"
+#include "song-details/SongDetails.hpp"
 
 #include <stdexcept>
 

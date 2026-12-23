@@ -1,6 +1,6 @@
 #include "hooking.hpp"
 #include "config.hpp"
-#include "beatsaber-hook/shared/utils.hpp"
+#include "beatsaber-hook/utils.hpp"
 
 #include "Patches/HookFilterClear.hpp"
 #include "GlobalNamespace/LevelSearchViewController.hpp"

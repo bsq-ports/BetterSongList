@@ -1,4 +1,4 @@
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 #include "Patches/HookLevelCollectionTableSet.hpp"
 #include "Patches/HookSelectedCollection.hpp"
 #include "Patches/HookSelectedCategory.hpp"
@@ -20,8 +20,8 @@
 #include "HMUI/AlphabetScrollbar.hpp"
 #include "GlobalNamespace/AlphabetScrollInfo.hpp"
 
-#include "bsml/shared/BSML/MainThreadScheduler.hpp"
-#include "bsml/shared/BSML/SharedCoroutineStarter.hpp"
+#include "bsml/BSML/MainThreadScheduler.hpp"
+#include "bsml/BSML/SharedCoroutineStarter.hpp"
 
 #include "UI/FilterUI.hpp"
 #include <algorithm>
@@ -31,7 +31,7 @@
 #include <optional>
 #include <sstream>
 #include <future>
-#include "songcore/shared/SongCore.hpp"
+#include "songcore/SongCore.hpp"
 
 
 namespace BetterSongList::Hooks {

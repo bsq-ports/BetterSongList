@@ -1,14 +1,14 @@
-#include "scotland2/shared/loader.hpp"
+#include "scotland2/loader.hpp"
 #include "hooking.hpp"
 #include "logging.hpp"
 
-#include "custom-types/shared/register.hpp"
-#include "bsml/shared/BSML.hpp"
-#include "bsml/shared/BSMLDataCache.hpp"
+#include "custom-types/register.hpp"
+#include "bsml/BSML.hpp"
+#include "bsml/BSMLDataCache.hpp"
 #include "assets.hpp"
 #include "config.hpp"
-#include "song-details/shared/SongDetails.hpp"
-#include "song-details/shared/SongArray.hpp"
+#include "song-details/SongDetails.hpp"
+#include "song-details/SongArray.hpp"
 
 #include "Utils/SongDetails.hpp"
 

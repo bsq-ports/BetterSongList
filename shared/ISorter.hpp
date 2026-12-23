@@ -1,6 +1,6 @@
 #pragma once
 
-#include "beatsaber-hook/shared/arrayw.hpp"
+#include "beatsaber-hook/arrayw.hpp"
 #include "GlobalNamespace/BeatmapLevel.hpp"
 #include <unordered_map>
 #include <optional>

@@ -1,13 +1,13 @@
 #include "Filters/Models/RequirementsFilter.hpp"
 #include "logging.hpp"
 
-#include "songcore/shared/SongCore.hpp"
-#include "songcore/shared/CustomJSONData.hpp"
+#include "songcore/SongCore.hpp"
+#include "songcore/CustomJSONData.hpp"
 
 #include "System/Threading/Tasks/Task_1.hpp"
 #include "Utils/BeatmapUtils.hpp"
 
-#include "songcore/shared/SongLoader/CustomBeatmapLevel.hpp"
+#include "songcore/SongLoader/CustomBeatmapLevel.hpp"
 
 
 namespace BetterSongList {

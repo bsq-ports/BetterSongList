@@ -1,19 +1,19 @@
-#include "beatsaber-hook/shared/threading.hpp"
-#include "beatsaber-hook/shared/listw.hpp"
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/threading.hpp"
+#include "beatsaber-hook/listw.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 #include "Utils/LocalScoresUtils.hpp"
 
 #include "GlobalNamespace/PlayerDataModel.hpp"
 #include "GlobalNamespace/PlayerData.hpp"
 #include "GlobalNamespace/PlayerLevelStatsData.hpp"
-#include "bsml/shared/BSML/SharedCoroutineStarter.hpp"
+#include "bsml/BSML/SharedCoroutineStarter.hpp"
 #include "System/Collections/Generic/List_1.hpp"
 #include "System/Collections/Generic/Dictionary_2.hpp"
 #include "hooking.hpp"
 #include "logging.hpp"
-#include "bsml/shared/BSML/MainThreadScheduler.hpp"
+#include "bsml/BSML/MainThreadScheduler.hpp"
 
-#include "custom-types/shared/coroutine.hpp"
+#include "custom-types/coroutine.hpp"
 #include <atomic>
 #include <mutex>
 #include <stdexcept>

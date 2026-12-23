@@ -1,10 +1,10 @@
 #pragma once
 
 
-#include "beatsaber-hook/shared/arrayw.hpp"
+#include "beatsaber-hook/arrayw.hpp"
 #include "GlobalNamespace/BeatmapLevel.hpp"
 #include "ISorter.hpp"
-#include "paper2_scotland2/shared/utfcpp/source/utf8.h"
+#include "paper2_scotland2/utfcpp/source/utf8.h"
 #include <unordered_map>
 #include <algorithm>
 #include <string>

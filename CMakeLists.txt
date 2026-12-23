@@ -1,114 +1,65 @@
-# include some defines automatically made by qpm
-include(qpm_defines.cmake)
+cmake_minimum_required(VERSION 3.22...3.24)
 
-cmake_minimum_required(VERSION 3.22)
-project(${COMPILE_ID})
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/qpm2.json" QPM_MANIFEST)
+string(JSON COMPILE_ID GET "${QPM_MANIFEST}" id)
+string(JSON MOD_VERSION GET "${QPM_MANIFEST}" version)
+# Keep the historical loader ID and BetterSongList.json config path.
+set(MOD_ID "BetterSongList")
 
-# c++ standard
-set(CMAKE_CXX_STANDARD 23)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-# Autocomplete
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-
-# define that stores the actual source directory
-set(SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src)
-set(INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/include)
-
-# compile options used
-add_link_options(-Wl,--exclude-libs,ALL)
-add_compile_options(-frtti -fPIE -fPIC -fexceptions -fvisibility=hidden)
-
-if(${CMAKE_BUILD_TYPE} STREQUAL "RELEASE" OR ${CMAKE_BUILD_TYPE} STREQUAL "RelWithDebInfo" OR ${CMAKE_BUILD_TYPE} STREQUAL "MinSizeRel")
-    message(STATUS "Building in release mode")
-    # Better optimizations
-    add_compile_options(-O3)
-
-    # LTO
-    set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
-    add_compile_options(-flto)
-    
-else()
-    message(STATUS "Building in debug mode")
-    # Debug options
-    add_compile_options(-O0 -g)
+if(NOT DEFINED CMAKE_TOOLCHAIN_FILE)
+    if(NOT DEFINED CMAKE_ANDROID_NDK)
+        if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/ndkpath.txt")
+            file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/ndkpath.txt" CMAKE_ANDROID_NDK LIMIT_COUNT 1)
+        elseif(DEFINED ENV{ANDROID_NDK_HOME})
+            set(CMAKE_ANDROID_NDK "$ENV{ANDROID_NDK_HOME}")
+        elseif(DEFINED ENV{ANDROID_NDK_LATEST_HOME})
+            set(CMAKE_ANDROID_NDK "$ENV{ANDROID_NDK_LATEST_HOME}")
+        else()
+            message(FATAL_ERROR "Run qpm2 ndk resolve or set ANDROID_NDK_HOME before building")
+        endif()
+    endif()
+    file(TO_CMAKE_PATH "${CMAKE_ANDROID_NDK}" CMAKE_ANDROID_NDK)
+    set(CMAKE_TOOLCHAIN_FILE "${CMAKE_ANDROID_NDK}/build/cmake/android.toolchain.cmake")
 endif()
+set(ANDROID_PLATFORM 24)
+set(ANDROID_ABI arm64-v8a)
+set(ANDROID_STL c++_static)
+set(ANDROID_USE_LEGACY_TOOLCHAIN_FILE OFF)
 
-# compile definitions used
-add_compile_definitions(VERSION=\"${MOD_VERSION}\")
-add_compile_definitions(MOD_ID=\"${MOD_ID}\")
+project(${COMPILE_ID})
+include(cmake/qpm-toolchain.cmake)
 
-# recursively get all src files
-RECURSE_FILES(cpp_file_list ${SOURCE_DIR}/*.cpp)
-RECURSE_FILES(c_file_list ${SOURCE_DIR}/*.c)
+# ConditionalDependencies has no published QPM2 package. Only its headers
+# are needed for the existing optional sorter and filter registration API.
+include(FetchContent)
+FetchContent_Declare(conddeps
+    URL https://codeload.github.com/bsq-ports/ConditionalDependencies/tar.gz/34e27295bdac7e873b656882fa9e6bddea518e2c
+    URL_HASH SHA256=7276ee1053d7e547d2a939fc2fe5a14419d778392c2407589b6384663a5e6879
+    SOURCE_SUBDIR shared)
+FetchContent_MakeAvailable(conddeps)
+file(COPY "${conddeps_SOURCE_DIR}/shared/" DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/include/conditional-dependencies"
+     FILES_MATCHING PATTERN "*.hpp")
 
-RECURSE_FILES(src_inline_hook_beatsaber_hook_local_extra_c ${EXTERN_DIR}/includes/beatsaber-hook/shared/inline-hook/*.c)
-RECURSE_FILES(src_inline_hook_beatsaber_hook_local_extra_cpp ${EXTERN_DIR}/includes/beatsaber-hook/shared/inline-hook/*.cpp)
-
-# add all src files to compile
-add_library(
-    ${COMPILE_ID}
-    SHARED
-    ${cpp_file_list}
-    ${c_file_list}
-    ${src_inline_hook_beatsaber_hook_local_extra_c}
-    ${src_inline_hook_beatsaber_hook_local_extra_cpp}
-)
-
-# add src dir as include dir
-target_include_directories(${COMPILE_ID} PRIVATE ${SOURCE_DIR})
-# add include dir as include dir
-target_include_directories(${COMPILE_ID} PRIVATE ${INCLUDE_DIR})
-# add shared dir as include dir
-target_include_directories(${COMPILE_ID} PUBLIC ${SHARED_DIR})
-# codegen includes
-target_include_directories(${COMPILE_ID} PRIVATE ${EXTERN_DIR}/includes/${CODEGEN_ID}/include)
-target_include_directories(${COMPILE_ID} PRIVATE ${EXTERN_DIR}/includes/songloader/include)
-target_include_directories(${COMPILE_ID} PRIVATE ${EXTERN_DIR}/includes/songloader/shared)
-
-target_link_libraries(${COMPILE_ID} PRIVATE -llog -lz)
-# add extern stuff like libs and other includes
-include(extern.cmake)
-
-add_custom_command(TARGET ${COMPILE_ID} POST_BUILD
-            COMMAND ${CMAKE_STRIP} -g -S -d --strip-all
-            "lib${COMPILE_ID}.so" -o "stripped_lib${COMPILE_ID}.so"
-            COMMENT "Strip debug symbols done on final binary.")
-
-add_custom_command(TARGET ${COMPILE_ID} POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E make_directory debug
-        COMMENT "Make directory for debug symbols"
-        )
-
-add_custom_command(TARGET ${COMPILE_ID} POST_BUILD
-            COMMAND ${CMAKE_COMMAND} -E rename lib${COMPILE_ID}.so debug/lib${COMPILE_ID}.so
-            COMMENT "Rename the lib to debug_ since it has debug symbols"
-            )
-
-add_custom_command(TARGET ${COMPILE_ID} POST_BUILD
-            COMMAND ${CMAKE_COMMAND} -E rename stripped_lib${COMPILE_ID}.so lib${COMPILE_ID}.so
-            COMMENT "Rename the stripped lib to regular"
-            )
-
-foreach(so_file ${so_list})
-    cmake_path(GET so_file FILENAME file)
-
-    add_custom_command(TARGET ${COMPILE_ID} POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy ${so_file} debug/${file}
-        COMMENT "Copy so files for ndk stack"
-    )
-
-    add_custom_command(TARGET ${COMPILE_ID} POST_BUILD
-            COMMAND ${CMAKE_STRIP} -g -S -d --strip-all ${so_file} -o ${file}
-            COMMENT "Strip debug symbols from the dependencies")
-endforeach()
-
-foreach(a_file ${a_list})
-cmake_path(GET a_file FILENAME file)
-
-add_custom_command(TARGET ${COMPILE_ID} POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy ${a_file} debug/${file}
-    COMMENT "Copy a files for ndk stack")
-endforeach()
-
+set(CMAKE_CXX_STANDARD 26)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
+set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
+file(GLOB_RECURSE sources CONFIGURE_DEPENDS "src/*.cpp" "src/*.c")
+add_library(${COMPILE_ID} SHARED ${sources})
+target_include_directories(${COMPILE_ID} PRIVATE . src include shared "${CMAKE_CURRENT_BINARY_DIR}/include")
+target_compile_options(${COMPILE_ID} PRIVATE -O3 -fvisibility=hidden
+    "$<$<COMPILE_LANGUAGE:CXX>:-frtti;-fexceptions>")
+target_compile_definitions(${COMPILE_ID} PRIVATE VERSION="${MOD_VERSION}" MOD_ID="${MOD_ID}")
 include(assets_include.cmake)
+target_link_libraries(${COMPILE_ID} PRIVATE -llog -lz)
+qpm_apply_toolchain(${COMPILE_ID})
+target_link_options(${COMPILE_ID} PRIVATE -Wl,--exclude-libs,ALL -Wl,--no-undefined)
+
+add_custom_command(
+    TARGET ${COMPILE_ID}
+    POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "debug"
+    COMMAND ${CMAKE_COMMAND} -E rename "lib${COMPILE_ID}.so" "debug/lib${COMPILE_ID}.so"
+    COMMAND ${CMAKE_STRIP} -d --strip-all "debug/lib${COMPILE_ID}.so" -o "lib${COMPILE_ID}.so"
+    COMMENT "Create stripped and debug libraries"
+)

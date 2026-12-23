@@ -1,8 +1,8 @@
 #include "Utils/SongDetails.hpp"
 #include "GlobalNamespace/BeatmapCharacteristicExtensions.hpp"
 #include "logging.hpp"
-#include "songcore/shared/SongCore.hpp"
-#include "bsml/shared/BSML/MainThreadScheduler.hpp"
+#include "songcore/SongCore.hpp"
+#include "bsml/BSML/MainThreadScheduler.hpp"
 #include "Patches/UI/ExtraLevelParams.hpp"
 
 #include <atomic>

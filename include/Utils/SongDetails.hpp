@@ -2,9 +2,9 @@
 
 #include <string>
 #include <vector>
-#include "custom-types/shared/coroutine.hpp"
-#include "song-details/shared/SongDetails.hpp"
-#include "song-details/shared/Data/Song.hpp"
+#include "custom-types/coroutine.hpp"
+#include "song-details/SongDetails.hpp"
+#include "song-details/Data/Song.hpp"
 #include "GlobalNamespace/BeatmapCharacteristic.hpp"
 
 namespace BetterSongList::SongDetails {

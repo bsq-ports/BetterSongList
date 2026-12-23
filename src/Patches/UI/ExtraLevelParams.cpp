@@ -1,4 +1,4 @@
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 #include "Patches/UI/ExtraLevelParams.hpp"
 #include "config.hpp"
 #include "logging.hpp"
@@ -8,7 +8,7 @@
 #include "Utils/BeatmapUtils.hpp"
 #include "Utils/PPUtils.hpp"
 
-#include "bsml/shared/Helpers/utilities.hpp"
+#include "bsml/Helpers/utilities.hpp"
 #include "UnityEngine/WaitForEndOfFrame.hpp"
 #include "UnityEngine/Transform.hpp"
 #include "UnityEngine/GameObject.hpp"
@@ -16,7 +16,7 @@
 #include "HMUI/HoverHint.hpp"
 #include "HMUI/CurvedTextMeshPro.hpp"
 #include "GlobalNamespace/LocalizedHoverHint.hpp"
-#include "bsml/shared/BSML/SharedCoroutineStarter.hpp"
+#include "bsml/BSML/SharedCoroutineStarter.hpp"
 #include "GlobalNamespace/BeatmapDifficultyMethods.hpp"
 #include "GlobalNamespace/BeatmapCharacteristicSO.hpp"
 #include "GlobalNamespace/BeatmapDifficulty.hpp"
@@ -25,16 +25,16 @@
 #include "GlobalNamespace/BeatmapBasicData.hpp"
 #include "BeatmapSaveDataVersion3/BeatmapSaveData.hpp"
 #include "System/IO/File.hpp"
-#include "song-details/shared/SongDetails.hpp"
-#include "song-details/shared/Data/MapDifficulty.hpp"
-#include "song-details/shared/Data/Song.hpp"
-#include "song-details/shared/Data/SongDifficulty.hpp"
+#include "song-details/SongDetails.hpp"
+#include "song-details/Data/MapDifficulty.hpp"
+#include "song-details/Data/Song.hpp"
+#include "song-details/Data/SongDifficulty.hpp"
 #include "Utils/SongDetails.hpp"
-#include "song-details/shared/DiffArray.hpp"
-#include "songcore/shared/SongLoader/CustomBeatmapLevel.hpp"
+#include "song-details/DiffArray.hpp"
+#include "songcore/SongLoader/CustomBeatmapLevel.hpp"
 #include "CustomTypes/CanvasGroupLinker.hpp"
 
-#include "paper2_scotland2/shared/utfcpp/source/utf8.h"
+#include "paper2_scotland2/utfcpp/source/utf8.h"
 
 #include <algorithm>
 
