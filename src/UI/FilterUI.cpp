@@ -305,7 +305,7 @@ namespace BetterSongList {
 		UpdateVisibleTransformers();
 		SetSort(config.get_lastSort(), false, false);
 		SetFilter(config.get_lastFilter(), false, false);
-		SetSortDirection(config.get_sortAsc());
+        // PostParse applies the saved direction once the image is bound.
     }
 
     void FilterUI::AttachTo(UnityEngine::Transform* target) {

@@ -4,6 +4,6 @@
 
 namespace BetterSongList::Hooks {
     void HookFilterClear::LevelSearchViewController_ResetFilter_Prefix() {
-        FilterUI::SetFilter("", false, false);
+        if (!changingCategory) FilterUI::SetFilter("", false, false);
     }
 }
