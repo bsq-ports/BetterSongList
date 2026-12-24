@@ -29,24 +29,13 @@ set(ANDROID_USE_LEGACY_TOOLCHAIN_FILE OFF)
 project(${COMPILE_ID})
 include(cmake/qpm-toolchain.cmake)
 
-# ConditionalDependencies has no published QPM2 package. Only its headers
-# are needed for the existing optional sorter and filter registration API.
-include(FetchContent)
-FetchContent_Declare(conddeps
-    URL https://codeload.github.com/bsq-ports/ConditionalDependencies/tar.gz/34e27295bdac7e873b656882fa9e6bddea518e2c
-    URL_HASH SHA256=7276ee1053d7e547d2a939fc2fe5a14419d778392c2407589b6384663a5e6879
-    SOURCE_SUBDIR shared)
-FetchContent_MakeAvailable(conddeps)
-file(COPY "${conddeps_SOURCE_DIR}/shared/" DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/include/conditional-dependencies"
-     FILES_MATCHING PATTERN "*.hpp")
-
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 file(GLOB_RECURSE sources CONFIGURE_DEPENDS "src/*.cpp" "src/*.c")
 add_library(${COMPILE_ID} SHARED ${sources})
-target_include_directories(${COMPILE_ID} PRIVATE . src include shared "${CMAKE_CURRENT_BINARY_DIR}/include")
+target_include_directories(${COMPILE_ID} PRIVATE . src include shared)
 target_compile_options(${COMPILE_ID} PRIVATE -O3 -fvisibility=hidden
     "$<$<COMPILE_LANGUAGE:CXX>:-frtti;-fexceptions>")
 target_compile_definitions(${COMPILE_ID} PRIVATE VERSION="${MOD_VERSION}" MOD_ID="${MOD_ID}")
