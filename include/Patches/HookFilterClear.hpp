@@ -4,7 +4,7 @@
 namespace BetterSongList::Hooks {
     class HookFilterClear {
         public:
-            /// @brief prio int max value
+            static inline thread_local bool changingCategory = false;
             static void LevelSearchViewController_ResetFilter_Prefix();
     };
 }

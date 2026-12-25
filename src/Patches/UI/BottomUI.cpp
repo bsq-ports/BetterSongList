@@ -2,7 +2,7 @@
 
 #include "UnityEngine/Transform.hpp"
 #include "UnityEngine/WaitForEndOfFrame.hpp"
-#include "bsml/shared/BSML/SharedCoroutineStarter.hpp"
+#include "bsml/BSML/SharedCoroutineStarter.hpp"
 
 #include "UI/FilterUI.hpp"
 

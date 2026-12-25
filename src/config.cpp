@@ -1,7 +1,7 @@
 #include "config.hpp"
 #include "Utils/FileUtils.hpp"
-#include "beatsaber-hook/shared/utils.hpp"
-#include "reflectcpp/include/rfl/json.hpp"
+#include "beatsaber-hook/utils.hpp"
+#include "rfl/json.hpp"
 #include "logging.hpp"
 
 Config config;

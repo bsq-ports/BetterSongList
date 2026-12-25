@@ -1,16 +1,16 @@
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 #include "Patches/UI/ScrollEnhancement.hpp"
 #include "config.hpp"
 #include "logging.hpp"
 
-#include "bsml/shared/Helpers/utilities.hpp"
-#include "bsml/shared/Helpers/delegates.hpp"
+#include "bsml/Helpers/utilities.hpp"
+#include "bsml/Helpers/delegates.hpp"
 
 #include "UnityEngine/WaitForEndOfFrame.hpp"
 #include "UnityEngine/RectTransform.hpp"
 #include "UnityEngine/Vector2.hpp"
 #include "UnityEngine/UI/Button.hpp"
-#include "bsml/shared/BSML/SharedCoroutineStarter.hpp"
+#include "bsml/BSML/SharedCoroutineStarter.hpp"
 
 #include "System/Tuple_2.hpp"
 #include "HMUI/ImageView.hpp"

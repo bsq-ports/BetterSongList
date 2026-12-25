@@ -4,7 +4,7 @@
 #include "ISorter.hpp"
 #include "Utils/IAvailabilityCheck.hpp"
 #include "Utils/ITransformerPlugin.hpp"
-#include "conditional-dependencies/shared/main.hpp"
+#include "conditional-dependencies/main.hpp"
 #include <optional>
 
 #define BETTERSONGLIST "bsl"

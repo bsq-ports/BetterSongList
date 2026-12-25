@@ -1,11 +1,11 @@
 #pragma once
 
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 
-#include "custom-types/shared/macros.hpp"
-#include "bsml/shared/macros.hpp"
-#include "bsml/shared/BSML/Components/ModalView.hpp"
-#include "bsml/shared/BSML/Components/Backgroundable.hpp"
+#include "custom-types/macros.hpp"
+#include "bsml/macros.hpp"
+#include "bsml/BSML/Components/ModalView.hpp"
+#include "bsml/BSML/Components/Backgroundable.hpp"
 #include "TMPro/TextMeshProUGUI.hpp"
 #include "UnityEngine/Transform.hpp"
 #include "config.hpp"

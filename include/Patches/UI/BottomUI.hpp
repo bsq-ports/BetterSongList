@@ -2,8 +2,8 @@
 
 #include "GlobalNamespace/LevelCollectionNavigationController.hpp"
 #include "UnityEngine/Transform.hpp"
-#include "beatsaber-hook/shared/safeptr.hpp"
-#include "custom-types/shared/coroutine.hpp"
+#include "beatsaber-hook/safeptr.hpp"
+#include "custom-types/coroutine.hpp"
 
 namespace BetterSongList::Hooks {
     class BottomUI {

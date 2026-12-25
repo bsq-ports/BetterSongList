@@ -2,7 +2,7 @@
 #include "System/Collections/Generic/List_1.hpp"
 #include "logging.hpp"
 
-#include "custom-types/shared/coroutine.hpp"
+#include "custom-types/coroutine.hpp"
 #include "HMUI/ContainerViewController.hpp"
 #include "HMUI/ViewController.hpp"
 #include "UnityEngine/EventSystems/EventSystem.hpp"

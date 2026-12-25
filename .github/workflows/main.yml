@@ -3,7 +3,6 @@ name: NDK build
 env:
   module_id: bsl
   qmodName: BetterSongList
-  cache-name: bsl_cache
 
 on:
   push:
@@ -14,7 +13,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     steps:
     - uses: actions/checkout@v4
       name: Checkout
@@ -24,24 +23,25 @@ jobs:
 
     - uses: seanmiddleditch/gha-setup-ninja@v3
 
-    - name: Get QPM
-      uses: Fernthedev/qpm-action@v1
+    - name: Setup QPM2
+      uses: Fernthedev/qpm-action@v2
       with:
         resolve_ndk: true
-        #required
         workflow_token: ${{secrets.GITHUB_TOKEN}}
-        restore: true # will run restore on download
-        cache: true #will cache dependencies
-        
-    - name: Build
-      run: |
-        cd ${GITHUB_WORKSPACE}
-        pwsh -Command ./scripts/build.ps1 -release
-        qpm qmod build
+        restore: true
+        cache: true
 
-    - name: Create Qmod
+    - name: Build and verify QMOD
       run: |
-        pwsh -Command ./scripts/createqmod.ps1 ${{env.qmodName}}
+        qpm2 qmod zip
+        unzip -p "$qmodName.qmod" "lib$module_id.so" | cmp - "build/lib$module_id.so"
+        unzip -p "$qmodName.qmod" mod.json | jq -e --slurpfile qpm qpm2.json '
+          .packageId == "com.beatgames.beatsaber" and
+          .packageVersion == "1.47.0_38915" and
+          .id == $qpm[0].id and .version == $qpm[0].version and
+          .lateModFiles == ["lib" + $qpm[0].id + ".so"] and
+          ([.dependencies[] | select(.required and (.downloadIfMissing | startswith("https://"))) | {key: .id, value: .version}] | from_entries) ==
+          ($qpm[0].dependencies | with_entries(select(.value.qmod == "required") | .value = .value.versionRange))'
 
     - name: Get Library Name
       id: libname
@@ -49,7 +49,7 @@ jobs:
         cd ./build/
         pattern="lib${module_id}*.so"
         files=( $pattern )
-        echo "NAME=${files[0]}" >> ${GITHUB_OUTPUT} 
+        echo "NAME=${files[0]}" >> ${GITHUB_OUTPUT}
 
     - name: Upload non-debug artifact
       uses: actions/upload-artifact@v4

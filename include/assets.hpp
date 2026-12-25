@@ -1,7 +1,7 @@
 #pragma once
 
 #include <string_view>
-#include "beatsaber-hook/shared/arrayw.hpp"
+#include "beatsaber-hook/arrayw.hpp"
 
 struct IncludedAsset {
 

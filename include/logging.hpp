@@ -1,8 +1,8 @@
 #pragma once
-#include "beatsaber-hook/shared/stringw.hpp"
+#include "beatsaber-hook/stringw.hpp"
 #include <string_view>
 
-#include "paper2_scotland2/shared/logger.hpp"
+#include "paper2_scotland2/logger.hpp"
 
 namespace BSLLogger {
     static constexpr auto Logger = Paper::ConstLoggerContext(MOD_ID);

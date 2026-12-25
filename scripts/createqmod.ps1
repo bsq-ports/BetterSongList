@@ -15,64 +15,11 @@ if ($help -eq $true) {
     exit
 }
 
-$mod = "./mod.json"
-
+& qpm2 qmod manifest
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $PSScriptRoot/validate-modjson.ps1
-if ($LASTEXITCODE -ne 0) {
-    exit $LASTEXITCODE
-}
-$modJson = Get-Content $mod -Raw | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-if ($qmodName -eq "") {
-    $qmodName = $modJson.name
-}
-
-$filelist = @($mod)
-
-$cover = "./" + $modJson.coverImage
-if ((-not ($cover -eq "./")) -and (Test-Path $cover)) {
-    $filelist += ,$cover
-}
-
-foreach ($mod in $modJson.modFiles) {
-    $path = "./build/" + $mod
-    if (-not (Test-Path $path)) {
-        $path = "./extern/libs/" + $mod
-    }
-    if (-not (Test-Path $path)) {
-        Write-Output "Error: could not find dependency: $path"
-        exit 1
-    }
-    $filelist += $path
-}
-
-foreach ($mod in $modJson.lateModFiles) {
-    $path = "./build/" + $mod
-    if (-not (Test-Path $path)) {
-        $path = "./extern/libs/" + $mod
-    }
-    if (-not (Test-Path $path)) {
-        Write-Output "Error: could not find dependency: $path"
-        exit 1
-    }
-    $filelist += $path
-}
-
-foreach ($lib in $modJson.libraryFiles) {
-    $path = "./build/" + $lib
-    if (-not (Test-Path $path)) {
-        $path = "./extern/libs/" + $lib
-    }
-    if (-not (Test-Path $path)) {
-        Write-Output "Error: could not find dependency: $path"
-        exit 1
-    }
-    $filelist += $path
-}
-
-$zip = $qmodName + ".zip"
-$qmod = $qmodName + ".qmod"
-
-Compress-Archive -Path $filelist -DestinationPath $zip -Update
-Start-Sleep 1
-Move-Item $zip $qmod -Force
+if (!$qmodName) { $qmodName = 'BetterSongList' }
+& qpm2 qmod zip --skip_build "$qmodName.qmod"
+exit $LASTEXITCODE

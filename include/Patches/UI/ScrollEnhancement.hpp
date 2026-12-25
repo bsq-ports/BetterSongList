@@ -2,9 +2,9 @@
 
 #include <cstdint>
 
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 
-#include "custom-types/shared/coroutine.hpp"
+#include "custom-types/coroutine.hpp"
 #include "GlobalNamespace/LevelCollectionTableView.hpp"
 #include "UnityEngine/GameObject.hpp"
 #include "HMUI/TableView.hpp"

@@ -1,5 +1,5 @@
 #include "API.hpp"
-#include "conditional-dependencies/shared/main.hpp"
+#include "conditional-dependencies/main.hpp"
 
 #include "Filters/FilterMethods.hpp"
 #include "Sorters/SortMethods.hpp"

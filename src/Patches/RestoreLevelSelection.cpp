@@ -1,4 +1,4 @@
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 #include "Patches/RestoreLevelSelection.hpp"
 #include "Patches/RestoreTableScroll.hpp"
 #include "Patches/HookLevelCollectionTableSet.hpp"
@@ -18,7 +18,7 @@
 #include "GlobalNamespace/BeatmapLevelsModel.hpp"
 #include "Utils/PlaylistUtils.hpp"
 
-#include "songcore/shared/SongCore.hpp"
+#include "songcore/SongCore.hpp"
 
 #include "logging.hpp"
 #include "config.hpp"

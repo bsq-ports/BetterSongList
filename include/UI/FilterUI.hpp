@@ -1,14 +1,14 @@
 #pragma once
 
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 
-#include "custom-types/shared/coroutine.hpp"
-#include "custom-types/shared/macros.hpp"
-#include "bsml/shared/BSML.hpp"
-#include "bsml/shared/BSML/Components/ClickableText.hpp"
-#include "bsml/shared/BSML/Components/ClickableImage.hpp"
-#include "bsml/shared/BSML/Components/ModalView.hpp"
-#include "bsml/shared/BSML/Components/Settings/DropdownListSetting.hpp"
+#include "custom-types/coroutine.hpp"
+#include "custom-types/macros.hpp"
+#include "bsml/BSML.hpp"
+#include "bsml/BSML/Components/ClickableText.hpp"
+#include "bsml/BSML/Components/ClickableImage.hpp"
+#include "bsml/BSML/Components/ModalView.hpp"
+#include "bsml/BSML/Components/Settings/DropdownListSetting.hpp"
 #include "UnityEngine/RectTransform.hpp"
 #include "HMUI/DropdownWithTableView.hpp"
 #include "TMPro/TextMeshProUGUI.hpp"

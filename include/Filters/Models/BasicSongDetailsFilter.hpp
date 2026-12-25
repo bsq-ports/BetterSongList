@@ -2,8 +2,8 @@
 
 #include "IFilter.hpp"
 #include "Utils/IAvailabilityCheck.hpp"
-#include "song-details/shared/SongDetails.hpp"
-#include "song-details/shared/Data/Song.hpp"
+#include "song-details/SongDetails.hpp"
+#include "song-details/Data/Song.hpp"
 
 namespace BetterSongList {
     class BasicSongDetailsFilter : public IFilter, public IAvailabilityCheck {
